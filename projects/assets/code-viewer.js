@@ -2,12 +2,13 @@
 (function () {
   'use strict';
   const PROJECTS = {
+    'gpu-star-cluster': { name: 'GPU Star Cluster', files: ['sim.wgsl', 'app.js', 'index.html', 'style.css', 'README.md'] },
     'password-checker': { name: 'Password Strength & Breach-Pattern Checker', files: ['analyzer.js', 'app.js', 'index.html', 'style.css'] },
     'log-analyzer': { name: 'Windows Security Log Analyzer', files: ['analyzer.js', 'app.js', 'Export-LogonEvents.ps1', 'generate_sample.py', 'index.html', 'sample-security-events.csv'] },
     'ad-hygiene-audit': { name: 'AD Account Hygiene Audit', files: ['Invoke-ADHygieneAudit.ps1', 'Test-WithMockData.ps1', 'README.md', 'example-output.csv'] },
     'subnet-calculator': { name: 'Subnet & VLAN Planner', files: ['subnet.js', 'app.js', 'index.html'] },
   };
-  const LANG = { js: 'js', ps1: 'ps1', py: 'py' };
+  const LANG = { js: 'js', ps1: 'ps1', py: 'py', wgsl: 'wgsl' };
   const $ = (id) => document.getElementById(id);
 
   const f = new URLSearchParams(location.search).get('f') || '';
