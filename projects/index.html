@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Projects · Alex Smith</title>
-  <meta name="description" content="Small security and IT tools built by Alex Smith: password checker, Windows log analyzer, AD hygiene audit, subnet planner." />
+  <meta name="description" content="Projects by Alex Smith: a WebGPU star-cluster compute demo, password checker, Windows log analyzer, AD hygiene audit, and subnet planner." />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; form-action 'none'" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>" />
   <link rel="stylesheet" href="assets/projects.css" />
@@ -23,9 +23,16 @@
   <main class="wrap">
     <section class="hero">
       <h1>🧪 Project Lab</h1>
-      <p>Small, working tools around the work I do in IT support and security: identity hygiene, log triage, passwords and networking. Everything runs in the browser or as a read-only script, and all the source is viewable.</p>
+      <p>Small, working tools around the work I do in IT support and security: identity hygiene, log triage, passwords and networking, plus a WebGPU star-cluster demo. Everything runs in the browser or as a read-only script, and all the source is viewable.</p>
     </section>
     <div class="projects">
+      <article class="card">
+        <div class="icon">🌌</div>
+        <h2>GPU Star Cluster</h2>
+        <p>Hundreds of thousands of stars attract, spin, and collide in the browser. Gravity and motion run in WebGPU compute shaders (WGSL). The view shows frame rate and, when the browser allows it, GPU compute time.</p>
+        <ul class="tags"><li>WebGPU</li><li>WGSL</li><li>Compute shaders</li></ul>
+        <div class="row" style="margin-top:12px"><a class="pill primary" href="gpu-star-cluster/">▶ Live demo</a><a class="pill" href="code.html?f=gpu-star-cluster/sim.wgsl">View code</a></div>
+      </article>
       <article class="card">
         <div class="icon">🔐</div>
         <h2>Password Strength &amp; Breach-Pattern Checker</h2>

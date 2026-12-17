@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GPU Star Cluster · Alex Smith</title>
+  <meta name="description" content="A browser star-cluster simulation. Gravity and motion run in WebGPU compute shaders written in WGSL, with frame rate and GPU timing on the page." />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; form-action 'none'" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>" />
+  <link rel="stylesheet" href="../assets/projects.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../../">ALEX SMITH <small>· projects</small></a>
+    <nav>
+      <a class="pill" href="../">All projects</a>
+      <a class="pill" href="../code.html?f=gpu-star-cluster/sim.wgsl">View code</a>
+      <a class="pill primary" href="../../">🚗 Back to 3D resume</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>🌌 GPU Star Cluster</h1>
+      <p>Up to 262,144 stars attract, spin, and stream past each other in the browser. The gravity solve, the move step, and a kinetic-energy reduction are WebGPU compute shaders written in WGSL. The CPU only reads the controls and submits the frame.</p>
+      <ul class="tags"><li>WebGPU</li><li>WGSL</li><li>Compute shaders</li><li>Particle-mesh gravity</li></ul>
+    </section>
+
+    <p id="motion-note" class="note" hidden style="margin-top:16px">Motion is paused because this browser is set to prefer reduced motion. Press Play to run the simulation.</p>
+    <div id="fallback" class="note" hidden style="margin-top:16px"></div>
+    <div id="gpu-error" class="note bad" hidden style="margin-top:16px"></div>
+
+    <div class="stage" id="stage">
+      <canvas id="view" width="960" height="540" aria-label="Star cluster simulation. Drag to attract stars. Shift-drag to repel."></canvas>
+      <div class="hud" aria-hidden="true">
+        <span id="hud-fps">— fps</span>
+        <span id="hud-gpu">GPU —</span>
+        <span id="hud-count">131,072 stars</span>
+        <span id="hud-speed">speed —</span>
+      </div>
+      <div class="hint-overlay">Drag to attract · Shift-drag to repel</div>
+    </div>
+    <p class="muted device-line" id="device-line"></p>
+
+    <section class="card">
+      <h2>Controls</h2>
+      <p class="muted" style="margin-top:0">Space pauses. R resets the current preset. Color is speed: violet is slow, then cyan, yellow, and coral.</p>
+      <form id="controls" class="controls">
+        <div>
+          <div class="ctrl">
+            <label for="preset"><b>Preset</b></label>
+            <select id="preset">
+              <option value="0" selected>Spiral galaxy</option>
+              <option value="1">Globular cluster</option>
+              <option value="2">Head-on collision</option>
+              <option value="3">Orbital ring</option>
+            </select>
+          </div>
+          <div class="ctrl">
+            <div class="top"><label for="count"><b>Stars</b></label><span class="val" id="count-val">131,072</span></div>
+            <input id="count" type="range" min="16384" max="262144" step="16384" value="131072" />
+          </div>
+          <div class="ctrl">
+            <div class="top"><label for="gravity"><b>Gravity</b></label><span class="val" id="gravity-val">1.20</span></div>
+            <input id="gravity" type="range" min="0" max="3" step="0.05" value="1.2" />
+          </div>
+          <div class="ctrl">
+            <div class="top"><label for="central"><b>Central pull</b></label><span class="val" id="central-val">0.55</span></div>
+            <input id="central" type="range" min="0" max="2" step="0.05" value="0.55" />
+          </div>
+          <div class="ctrl">
+            <div class="top"><label for="swirl"><b>Swirl</b></label><span class="val" id="swirl-val">0.70</span></div>
+            <input id="swirl" type="range" min="-1.5" max="1.5" step="0.05" value="0.7" />
+          </div>
+        </div>
+        <div>
+          <div class="ctrl">
+            <div class="top"><label for="drag"><b>Drag</b></label><span class="val" id="drag-val">0.20</span></div>
+            <input id="drag" type="range" min="0" max="2" step="0.05" value="0.2" />
+          </div>
+          <div class="ctrl">
+            <div class="top"><label for="trail"><b>Trail persistence</b></label><span class="val" id="trail-val">0.92</span></div>
+            <input id="trail" type="range" min="0.8" max="0.98" step="0.01" value="0.92" />
+          </div>
+          <div class="ctrl">
+            <div class="top"><label for="size"><b>Point size</b></label><span class="val" id="size-val">2.1 px</span></div>
+            <input id="size" type="range" min="1" max="6" step="0.1" value="2.1" />
+          </div>
+          <div class="ctrl">
+            <div class="top"><label for="pointer"><b>Pointer force</b></label><span class="val" id="pointer-val">0.06</span></div>
+            <input id="pointer" type="range" min="0" max="0.2" step="0.005" value="0.06" />
+          </div>
+          <div class="split">
+            <button class="btn" id="play" type="button" aria-pressed="true">Pause</button>
+            <button class="btn ghost" id="step" type="button">Step</button>
+            <button class="btn ghost" id="reset" type="button">Reset</button>
+            <button class="btn ghost" id="random" type="button">Randomize</button>
+          </div>
+          <p class="muted" style="margin:10px 0 0">Seed <span class="mono" id="seed">884422</span></p>
+        </div>
+      </form>
+    </section>
+
+    <div class="grid2">
+      <section class="card">
+        <h2>On the GPU</h2>
+        <ul style="margin:0;padding-left:18px;font-size:14.5px">
+          <li>Each star is binned into a 192×192 density grid with atomic adds.</li>
+          <li>A separable blur smooths that grid into a potential. The gradient is the gravitational acceleration.</li>
+          <li>One compute shader adds central pull, swirl, and the pointer, then integrates velocity and position.</li>
+          <li>A workgroup reduction sums speed² into a single value for the mean-speed readout.</li>
+          <li>Stars are drawn as soft quads into a 16-bit float trail buffer, then tonemapped onto the canvas.</li>
+        </ul>
+      </section>
+      <section class="card">
+        <h2>On the CPU</h2>
+        <ul style="margin:0;padding-left:18px;font-size:14.5px">
+          <li>Pointer, keyboard, and sliders.</li>
+          <li>A 96-byte uniform buffer rewritten each frame (time step, forces, star count, pointer).</li>
+          <li>Encoding command buffers and submitting them to the device queue.</li>
+          <li>Reading back two timestamps and one energy float for the numbers on the view.</li>
+        </ul>
+        <p class="muted" style="margin-bottom:0">A reset does not upload star positions. A compute shader fills the buffer from the seed.</p>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2>How the gravity step works</h2>
+      <p style="margin-top:0">Direct N-body gravity is too heavy at this star count (every star against every other star). This demo uses a particle-mesh step instead: deposit mass on a grid, blur it so the force is long-range and smooth, then accelerate each star by the gradient. The grid wraps, and so do the stars, so clusters that leave one edge come back on the opposite edge. It is a compute demo, not a scientific ephemeris.</p>
+      <p class="note info" style="margin-bottom:0">The shader source is <a href="../code.html?f=gpu-star-cluster/sim.wgsl">sim.wgsl</a>. The host code that builds the pipelines and submits frames is <a href="../code.html?f=gpu-star-cluster/app.js">app.js</a>.</p>
+    </section>
+  </main>
+  <footer class="foot">Built by Alex Smith · <a href="https://callmemrvirtuoso.github.io/">CallMeMrVirtuoso.github.io</a></footer>
+  <noscript><p style="padding:1rem 1.4rem">This demo needs JavaScript and WebGPU.</p></noscript>
+  <script src="app.js"></script>
+</body>
+</html>

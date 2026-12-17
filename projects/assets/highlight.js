@@ -1,6 +1,6 @@
 /*
  * Tiny dependency-free syntax highlighter used by the project pages.
- * Supports JavaScript ("js"), PowerShell ("ps1"), Python ("py") and a plain-text fallback.
+ * Supports JavaScript ("js"), PowerShell ("ps1"), Python ("py"), WGSL ("wgsl") and a plain-text fallback.
  * It tokenizes with one combined regular expression per language, escapes
  * everything as HTML, and wraps tokens in <span class="tok-*"> elements.
  */
@@ -17,6 +17,11 @@
 
   const PY_KEYWORDS = new Set(('def return if elif else for while in not and or is import from as with try except finally raise ' +
     'class lambda yield None True False pass break continue global').split(' '));
+
+  const WGSL_KEYWORDS = new Set(('fn let var struct if else for loop while switch case default return break continue discard ' +
+    'const override true false').split(' '));
+  const WGSL_TYPES = new Set(('f32 i32 u32 bool vec2f vec3f vec4f vec2i vec3i vec4i vec2u vec3u vec4u ' +
+    'mat2x2f mat3x3f mat4x4f atomic texture_2d sampler ptr array').split(' '));
 
   // Each rule: [tokenClass, regexSource]. Order matters: earlier rules win.
   const RULES = {
@@ -43,6 +48,13 @@
       ['num', String.raw`\b\d+(?:\.\d+)?\b`],
       ['word', String.raw`[A-Za-z_]\w*`],
     ],
+    wgsl: [
+      ['com', String.raw`\/\*[\s\S]*?\*\/|\/\/[^\n]*`],
+      ['kw', String.raw`@[A-Za-z_]\w*`],
+      ['num', String.raw`\b(?:0x[0-9a-fA-F]+|\d+(?:\.\d+)?)u?\b`],
+      ['word', String.raw`[A-Za-z_]\w*`],
+      ['op', String.raw`[=!<>]=?|&&|\|\||[+\-*/%]|->`],
+    ],
   };
 
   function highlight(code, lang) {
@@ -62,7 +74,9 @@
         else if (lang === 'ps1' && PS_KEYWORDS.has(lower)) cls = 'kw';
         else if (lang === 'ps1' && /^[A-Za-z]+-[A-Za-z]+$/.test(text)) cls = 'fn'; // Verb-Noun cmdlets
         else if (lang === 'py' && PY_KEYWORDS.has(text)) cls = 'kw';
-        else if ((lang === 'js' || lang === 'py') && code[m.index + text.length] === '(') cls = 'fn';
+        else if (lang === 'wgsl' && WGSL_KEYWORDS.has(text)) cls = 'kw';
+        else if (lang === 'wgsl' && WGSL_TYPES.has(text)) cls = 'type';
+        else if ((lang === 'js' || lang === 'py' || lang === 'wgsl') && code[m.index + text.length] === '(') cls = 'fn';
         else cls = null;
       }
       out += cls ? `<span class="tok-${cls}">${escapeHtml(text)}</span>` : escapeHtml(text);
