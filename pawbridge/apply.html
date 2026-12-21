@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Apply for Assistance | PawBridge Fund</title>
+    <meta name="description" content="Demo grant application for PawBridge Fund veterinary assistance." />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <script type="module" crossorigin src="/pawbridge/assets/main-CfBcRHGf.js"></script>
+    <link rel="stylesheet" crossorigin href="/pawbridge/assets/main-D802duvQ.css">
+  </head>
+  <body data-page="apply">
+    <main id="main">
+      <section class="page-hero">
+        <div class="wrap">
+          <p class="eyebrow">Grant application</p>
+          <h1>Apply for urgent veterinary assistance</h1>
+          <p>This demo form validates your answers and saves a sample submission in this browser. Nothing is sent to a real charity or clinic.</p>
+        </div>
+      </section>
+
+      <section class="wrap form-layout" data-apply>
+        <aside class="card aside-card">
+          <h2>Before you begin</h2>
+          <ul>
+            <li>Care should be urgent or life-saving.</li>
+            <li>Your pet should be treated by a licensed Michigan clinic.</li>
+            <li>Have the clinic name, phone, and estimated bill nearby.</li>
+            <li>Demo grants are capped at $1,000 per pet per year.</li>
+            <li>Approved funds are paid directly to the clinic.</li>
+          </ul>
+          <p class="muted" style="margin-top:1rem">Need a first look? Try the <a href="./#eligibility">eligibility checker</a>.</p>
+        </aside>
+
+        <div>
+          <form class="form-shell" id="apply-form" novalidate>
+            <div class="stepper" data-apply-stepper></div>
+            <div class="progress" aria-hidden="true"><span data-apply-progress></span></div>
+
+            <fieldset class="stack" data-step="owner">
+              <legend class="sr-only">Owner information</legend>
+              <h2>Owner information</h2>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="firstName">First name</label>
+                  <input id="firstName" name="firstName" autocomplete="given-name" />
+                  <span class="error-text"></span>
+                </div>
+                <div class="field">
+                  <label for="lastName">Last name</label>
+                  <input id="lastName" name="lastName" autocomplete="family-name" />
+                  <span class="error-text"></span>
+                </div>
+                <div class="field">
+                  <label for="email">Email</label>
+                  <input id="email" name="email" type="email" autocomplete="email" />
+                  <span class="error-text"></span>
+                </div>
+                <div class="field">
+                  <label for="phone">Phone</label>
+                  <input id="phone" name="phone" type="tel" autocomplete="tel" />
+                  <span class="error-text"></span>
+                </div>
+                <div class="field">
+                  <label for="city">Michigan city</label>
+                  <input id="city" name="city" autocomplete="address-level2" />
+                  <span class="error-text"></span>
+                </div>
+                <div class="field">
+                  <label for="zip">ZIP code</label>
+                  <input id="zip" name="zip" inputmode="numeric" autocomplete="postal-code" />
+                  <span class="error-text"></span>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="stack hidden" data-step="pet">
+              <legend class="sr-only">Pet information</legend>
+              <h2>Pet information</h2>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="petName">Pet name</label>
+                  <input id="petName" name="petName" />
+                  <span class="error-text"></span>
+                </div>
+                <div class="field">
+                  <label for="species">Species</label>
+                  <select id="species" name="species">
+                    <option value="">Select</option>
+                    <option>Dog</option>
+                    <option>Cat</option>
+                    <option>Rabbit</option>
+                    <option>Bird</option>
+                    <option>Other companion animal</option>
+                  </select>
+                  <span class="error-text"></span>
+                </div>
+                <div class="field">
+                  <label for="breed">Breed or mix</label>
+                  <input id="breed" name="breed" />
+                  <span class="error-text"></span>
+                </div>
+                <div class="field">
+                  <label for="age">Age in years</label>
+                  <input id="age" name="age" type="number" min="0" max="40" step="0.1" />
+                  <span class="error-text"></span>
+                </div>
+                <div class="field full">
+                  <label for="urgency">Diagnosis or urgency</label>
+                  <select id="urgency" name="urgency">
+                    <option value="">Select</option>
+                    <option>Cancer treatment</option>
+                    <option>Emergency surgery</option>
+                    <option>Critical illness</option>
+                    <option>Serious injury</option>
+                  </select>
+                  <span class="error-text"></span>
+                </div>
+                <div class="field full">
+                  <label for="diagnosis">Brief diagnosis notes</label>
+                  <textarea id="diagnosis" name="diagnosis" placeholder="Example: Our dog was diagnosed with a splenic mass and needs surgery this week."></textarea>
+                  <span class="error-text"></span>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="stack hidden" data-step="clinic">
+              <legend class="sr-only">Veterinary clinic information</legend>
+              <h2>Veterinary clinic</h2>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="clinicName">Clinic name</label>
+                  <input id="clinicName" name="clinicName" />
+                  <span class="error-text"></span>
+                </div>
+                <div class="field">
+                  <label for="clinicPhone">Clinic phone</label>
+                  <input id="clinicPhone" name="clinicPhone" type="tel" />
+                  <span class="error-text"></span>
+                </div>
+                <div class="field">
+                  <label for="estimate">Estimated bill (USD)</label>
+                  <input id="estimate" name="estimate" type="number" min="50" step="1" />
+                  <span class="error-text"></span>
+                </div>
+                <div class="field">
+                  <label for="grant">Requested grant (up to $1,000)</label>
+                  <input id="grant" name="grant" type="number" min="25" max="1000" step="1" />
+                  <span class="error-text"></span>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="stack hidden" data-step="hardship">
+              <legend class="sr-only">Financial hardship</legend>
+              <h2>Financial hardship</h2>
+              <div class="field">
+                <label for="hardship">Please tell us, in your own words, why this bill is more than your household can cover.</label>
+                <textarea id="hardship" name="hardship" placeholder="A few sentences is enough. You do not need to share account numbers or private documents in this demo."></textarea>
+                <span class="error-text"></span>
+              </div>
+            </fieldset>
+
+            <fieldset class="stack hidden" data-step="review">
+              <legend class="sr-only">Review application</legend>
+              <h2>Review your demo application</h2>
+              <p class="muted">Please confirm the details below. Submitting stores a sample record in this browser only.</p>
+              <dl class="review-list" data-review></dl>
+            </fieldset>
+
+            <div class="form-nav">
+              <button class="btn btn-ghost" type="button" data-apply-back>Back</button>
+              <button class="btn btn-primary" type="button" data-apply-next>Continue</button>
+            </div>
+          </form>
+
+          <div class="form-shell confirm hidden" id="apply-confirm">
+            <p class="eyebrow">Application received</p>
+            <h2>Thank you. We have your demo request for <span data-pet></span>.</h2>
+            <p>Reference ID</p>
+            <div class="confirm-id" data-ref></div>
+            <p>In a live program, PawBridge Fund would now contact <strong data-clinic></strong> to verify the diagnosis and prognosis. This preview does not notify any clinic.</p>
+            <ol class="timeline">
+              <li><strong>Today:</strong> Application saved in this browser with a reference ID.</li>
+              <li><strong>Next 1–2 business days:</strong> Clinic verification of diagnosis, estimate, and prognosis.</li>
+              <li><strong>Decision:</strong> Family and clinic are notified if a grant is approved.</li>
+              <li><strong>Payment:</strong> Approved funds are paid directly to the licensed veterinary clinic.</li>
+            </ol>
+            <div class="hero-actions" style="margin-top:1.3rem">
+              <a class="btn btn-primary" href="./">Return home</a>
+              <a class="btn btn-secondary" href="./about.html">Read what happens next</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>For Veterinary Clinics | PawBridge Fund</title>
+    <meta name="description" content="How PawBridge Fund partners with Michigan veterinary clinics and pays grants directly to the hospital." />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <script type="module" crossorigin src="/pawbridge/assets/main-CfBcRHGf.js"></script>
+    <link rel="stylesheet" crossorigin href="/pawbridge/assets/main-D802duvQ.css">
+  </head>
+  <body data-page="clinics">
+    <main id="main">
+      <section class="page-hero">
+        <div class="wrap">
+          <p class="eyebrow">For veterinary clinics</p>
+          <h1>Direct payment. Less paperwork. Faster care.</h1>
+          <p>PawBridge Fund is designed around the clinic’s workflow: verify the case, receive the grant, and keep treatment moving.</p>
+        </div>
+      </section>
+
+      <section class="section" style="padding-top:1rem">
+        <div class="wrap feature-grid">
+          <article class="card">
+            <div class="icon-bubble">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20V8.8L12 4l8 4.8V20" stroke="currentColor" stroke-width="1.7"/><path d="M12 9v4M10 11h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Paid straight to the clinic</h3>
+            <p>Approved grants are issued to the licensed hospital, never as cash to the pet owner.</p>
+          </article>
+          <article class="card">
+            <div class="icon-bubble">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5 9.2 17 19 7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Zero extra admin burden</h3>
+            <p>We ask for the estimate and a short clinical confirmation. Your team stays focused on the patient.</p>
+          </article>
+          <article class="card">
+            <div class="icon-bubble">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.7"/></svg>
+            </div>
+            <h3>Fast turnaround</h3>
+            <p>Urgent cases are reviewed with the clinic as quickly as records allow, often within one to two business days in this model.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="wrap clinic-layout" data-clinics>
+        <div>
+          <div class="photo-frame" style="margin-bottom:1.2rem">
+            <img src="./images/clinic.jpg" alt="A clinician holding a stethoscope" />
+          </div>
+          <h2>How a partnership works</h2>
+          <p class="muted">A family applies with your itemized estimate. We call or email the clinic to confirm diagnosis and prognosis. If the grant is approved, payment is sent to the hospital for the agreed amount, up to the $1,000 demo cap.</p>
+          <p class="muted">This preview does not enroll real clinics. Use the form to try the partnership inquiry flow.</p>
+        </div>
+
+        <div>
+          <form class="form-shell" id="clinic-form" novalidate>
+            <h2>Clinic partnership inquiry</h2>
+            <div class="form-grid">
+              <div class="field full">
+                <label for="clinicName">Clinic name</label>
+                <input id="clinicName" name="clinicName" />
+                <span class="error-text"></span>
+              </div>
+              <div class="field">
+                <label for="contactName">Contact name</label>
+                <input id="contactName" name="contactName" />
+                <span class="error-text"></span>
+              </div>
+              <div class="field">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" />
+                <span class="error-text"></span>
+              </div>
+              <div class="field">
+                <label for="phone">Phone</label>
+                <input id="phone" name="phone" type="tel" />
+                <span class="error-text"></span>
+              </div>
+              <div class="field">
+                <label for="city">Michigan city</label>
+                <input id="city" name="city" />
+                <span class="error-text"></span>
+              </div>
+              <div class="field full">
+                <label for="message">How can we support your hospital?</label>
+                <textarea id="message" name="message"></textarea>
+                <span class="error-text"></span>
+              </div>
+            </div>
+            <button class="btn btn-primary" type="submit" style="margin-top:1rem">Send demo inquiry</button>
+          </form>
+
+          <div class="form-shell confirm hidden" id="clinic-confirm">
+            <p class="eyebrow">Inquiry saved</p>
+            <h2>Thank you, <span data-clinic-name></span>.</h2>
+            <p>Reference ID</p>
+            <div class="confirm-id" data-clinic-ref></div>
+            <p>This demo stored the inquiry in your browser. A live program would follow up with partnership details and payment instructions.</p>
+            <a class="btn btn-secondary" href="./about.html">Read clinic FAQ</a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
