@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Donate | PawBridge Fund</title>
+    <meta name="description" content="Demo donation flow for PawBridge Fund. No real payments are processed." />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <script type="module" crossorigin src="/pawbridge/assets/main-CfBcRHGf.js"></script>
+    <link rel="stylesheet" crossorigin href="/pawbridge/assets/main-D802duvQ.css">
+  </head>
+  <body data-page="donate">
+    <main id="main">
+      <section class="page-hero">
+        <div class="wrap">
+          <p class="eyebrow">Give to the fund</p>
+          <h1>Help a family keep their pet</h1>
+          <p>Choose a one-time or monthly gift. This checkout is a demo and is ready for a later Stripe or Givebutter connection. No card is charged.</p>
+        </div>
+      </section>
+
+      <section class="wrap donate-layout" data-donate>
+        <div class="donate-shell">
+          <div data-donate-setup>
+            <div class="toggle" role="group" aria-label="Donation frequency">
+              <button type="button" class="active" data-frequency="once">One-time</button>
+              <button type="button" data-frequency="monthly">Monthly</button>
+            </div>
+
+            <h2>Choose an amount</h2>
+            <div class="amount-grid">
+              <button class="amount-btn" type="button" data-amount="25">$25</button>
+              <button class="amount-btn active" type="button" data-amount="50">$50</button>
+              <button class="amount-btn" type="button" data-amount="100">$100</button>
+              <button class="amount-btn" type="button" data-amount="250">$250</button>
+              <button class="amount-btn" type="button" data-amount="custom">Custom</button>
+            </div>
+            <p class="impact-note" data-impact>$50 helps cover diagnostic bloodwork.</p>
+          </div>
+
+          <form id="donate-form" class="stack" novalidate>
+            <div class="field hidden">
+              <label for="custom-amount">Custom amount (USD)</label>
+              <input id="custom-amount" name="customAmount" type="number" min="5" step="1" />
+              <span class="error-text"></span>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="donorName">Name on receipt</label>
+                <input id="donorName" name="donorName" autocomplete="name" />
+                <span class="error-text"></span>
+              </div>
+              <div class="field">
+                <label for="donorEmail">Email</label>
+                <input id="donorEmail" name="donorEmail" type="email" autocomplete="email" />
+                <span class="error-text"></span>
+              </div>
+            </div>
+            <p class="hint">Demo Mode: card fields are omitted on purpose. A live site would collect payment through Stripe or Givebutter.</p>
+            <button class="btn btn-primary" type="submit">Complete demo donation</button>
+          </form>
+
+          <div class="receipt hidden" id="donate-receipt">
+            <div class="demo-chip">Demo Mode receipt</div>
+            <h3>Thank you for standing with Michigan families</h3>
+            <p>This simulated receipt is stored in your browser only. No payment was processed.</p>
+            <dl class="review-list">
+              <div class="review-item"><dt>Receipt ID</dt><dd data-receipt-id></dd></div>
+              <div class="review-item"><dt>Donor</dt><dd data-receipt-name></dd></div>
+              <div class="review-item"><dt>Email</dt><dd data-receipt-email></dd></div>
+              <div class="review-item"><dt>Amount</dt><dd data-receipt-amount></dd></div>
+              <div class="review-item"><dt>Frequency</dt><dd data-receipt-frequency></dd></div>
+              <div class="review-item"><dt>Date</dt><dd data-receipt-date></dd></div>
+            </dl>
+            <p class="hint">Ready for Stripe or Givebutter integration when the charity is ready to accept live gifts.</p>
+            <button class="btn btn-ghost no-print" type="button" onclick="window.print()">Print demo receipt</button>
+          </div>
+        </div>
+
+        <aside class="stack">
+          <div class="card aside-card">
+            <h2>Where gifts go</h2>
+            <p class="muted">Illustrative allocation for this demo preview.</p>
+            <div class="alloc">
+              <div class="alloc-row"><strong>Clinic grants</strong><span>88%</span></div>
+              <div class="bar"><span style="width:88%"></span></div>
+              <div class="alloc-row"><strong>Clinic coordination</strong><span>8%</span></div>
+              <div class="bar"><span style="width:8%;background:#2a6f6a"></span></div>
+              <div class="alloc-row"><strong>Operations</strong><span>4%</span></div>
+              <div class="bar"><span style="width:4%;background:#c46b4a"></span></div>
+            </div>
+          </div>
+          <div class="photo-frame">
+            <img src="./images/dog-walk.jpg" alt="Two dogs running together outdoors" />
+          </div>
+        </aside>
+      </section>
+    </main>
+  </body>
+</html>
